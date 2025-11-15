@@ -1,0 +1,45 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/Benchmark
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 10
+      connection-timeout: 30000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+        # Désactiver le cache L2
+        cache:
+          use_second_level_cache: false
+          use_query_cache: false
+    show-sql: false
+    open-in-view: false
+
+server:
+  servlet:
+    context-path: /
+  # Désactiver cache HTTP
+  http2:
+    enabled: true
+  compression:
+    enabled: false
+
+# Actuator + Micrometer Prometheus (requis pour monitoring)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: prometheus,health,info
+  endpoint:
+    prometheus:
+      enabled: true
+
+

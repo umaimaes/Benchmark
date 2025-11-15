@@ -1,0 +1,4 @@
+{
+  "code": "CAT-TEST-${__threadNum}-${__counter(FALSE,)}",
+  "name": "Category Test ${__threadNum}-${__counter(FALSE,)}"
+}

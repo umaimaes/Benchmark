@@ -1,0 +1,9 @@
+{
+  "sku": "SKU-HEAVY-${__threadNum}-${__counter(FALSE,)}",
+  "name": "Heavy Item ${__threadNum}-${__counter(FALSE,)}",
+  "price": ${__Random(10,100)}.00,
+  "stock": ${__Random(1,50)},
+  "category": { "id": ${__Random(1,2000)} },
+  "description": "${__FileToString(C:/Users/DELL/Documents/Labs/description.txt,,)}",
+  "updatedAt": "${__time(yyyy-MM-dd'T'HH:mm:ss)}"
+}

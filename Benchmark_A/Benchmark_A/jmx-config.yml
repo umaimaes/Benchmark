@@ -1,0 +1,39 @@
+lowercaseOutputName: true
+rules:
+  # CPU
+  - pattern: 'java.lang<type=OperatingSystem><>(ProcessCpuLoad|SystemCpuLoad):'
+    name: process_cpu_usage
+    type: GAUGE
+    valueFactor: 100
+
+  # Heap memory
+  - pattern: 'java.lang<type=Memory><HeapMemoryUsage>(used):'
+    name: jvm_memory_used_bytes
+    type: GAUGE
+    labels:
+      area: "heap"
+
+  # Threads
+  - pattern: 'java.lang<type=Threading><>(ThreadCount):'
+    name: jvm_threads_live_threads
+    type: GAUGE
+
+  # Garbage Collection (basic)
+  - pattern: 'java.lang<name=(.*)><>CollectionTime'
+    name: jvm_gc_collection_seconds_total
+    type: COUNTER
+    labels:
+      gc: "$1"
+    valueFactor: 0.001
+
+  - pattern: 'java.lang<name=(.*)><>CollectionCount'
+    name: jvm_gc_collection_seconds_count
+    type: COUNTER
+    labels:
+      gc: "$1"
+
+  - pattern: 'com.zaxxer.hikari<name=(HikariPool-\d+)><>(ActiveConnections|MaxConnections|IdleConnections|ThreadsAwaitingConnection):'
+    name: hikaricp_$2
+    type: GAUGE
+    labels:
+      pool: "$1"
